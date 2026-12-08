@@ -1,0 +1,318 @@
+main a {
+  text-decoration: underline;
+}
+
+main a:hover,
+main a:focus-visible {
+  text-decoration: none;
+}
+
+main address {
+  font-style: italic;
+}
+
+main blockquote {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  margin: 1em auto;
+  padding: 1em;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  border-left: calc(1px * 5) solid currentColor;
+  font-style: italic;
+}
+
+main blockquote cite {
+  display: block;
+  font-size: 80%;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+main blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+main code {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-bottom: 1em;
+  padding: 1em;
+  border: 1px solid currentColor;
+  font-family: monospace;
+  font-size: 80%;
+  line-height: normal;
+  overflow-wrap: break-word; /* Standardname für die frühere non-standard "word-wrap"-Eigenschaft */
+}
+
+main code > :last-child {
+  margin-bottom: 0;
+}
+
+main details {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-bottom: 1em;
+  overflow: hidden;
+  border: 1px solid currentColor;
+}
+
+main details summary {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em;
+  font-weight: bold;
+  list-style: none;
+  cursor: pointer;
+  gap: 0 1em;
+}
+
+main details > * {
+  padding: 0 1em;
+}
+
+main details > :nth-child(2) {
+  padding-top: 1em;
+  border-top: 1px solid currentColor;
+}
+
+/* Browser-eigenes Dreieck-Icon entfernen, damit nur unser "+"/"-" sichtbar ist */
+main details summary::-webkit-details-marker {
+  display: none;
+}
+
+main details summary::after {
+  font-weight: bold;
+  content: "⯆";
+}
+
+main details[open] summary::after {
+  font-weight: bold;
+  content: "⯅";
+}
+
+main dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin-bottom: 1em;
+  gap: calc(1em / 2) 1em;
+}
+
+main dl dd {
+  margin: 0;
+  font-style: italic;
+}
+
+main dl dd::after {
+  content: "\201D";
+}
+
+main dl dd::before {
+  content: "\201E";
+}
+
+main dl dt {
+  font-weight: bold;
+}
+
+main dl dt::after {
+  content: ":";
+}
+
+main em,
+main i {
+  font-style: italic;
+}
+
+main figure {
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+main figure audio {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+main figure iframe {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  aspect-ratio: 16 / 9;
+}
+
+main figure img {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  object-fit: cover;
+  border: 1px solid currentColor;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  vertical-align: middle;
+  aspect-ratio: 16 / 9;
+}
+
+main figure video {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  aspect-ratio: 16 / 9;
+}
+
+main figure picture {
+  width: 100%;
+}
+
+main figure picture img {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  object-fit: cover;
+  border: 1px solid currentColor;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  vertical-align: middle;
+  aspect-ratio: 16 / 9;
+}
+
+main figure figcaption {
+  margin-top: 1em;
+  font-size: 80%;
+  font-style: italic;
+  text-align: center;
+  opacity: 0.8;
+}
+
+main hr {
+  width: 50%;
+  height: 4px;
+  margin: calc(1em * 4) auto;
+  border: none;
+  border-radius: 0;
+  background-color: currentColor;
+}
+
+main ol {
+  margin-bottom: 1em;
+  list-style-position: inside;
+  list-style-type: upper-roman;
+}
+
+main p {
+  margin-bottom: 1em;
+}
+
+main s,
+main del {
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+main samp {
+  font-family: monospace;
+}
+
+main small {
+  font-size: 80%;
+}
+
+main strong,
+main b {
+  font-weight: bold;
+}
+
+main sub {
+  font-size: 80%;
+  vertical-align: sub;
+}
+
+main sup {
+  font-size: 80%;
+  vertical-align: super;
+}
+
+main .responsive-table {
+  overflow-x: auto !important;
+}
+
+main .responsive-table table {
+  width: 100%;
+}
+
+main table {
+  width: 100%;
+  margin-bottom: 1em;
+  border-collapse: collapse;
+}
+
+main table caption {
+  font-size: 80%;
+  font-style: italic;
+  font-weight: bold;
+  letter-spacing: -0.0125em; /* korrigiert: letter-spacing akzeptiert keine %-Werte, siehe Kommentarblock unten */
+  line-height: 130%;
+  text-align: center;
+  opacity: 0.8;
+  text-wrap: balance;
+}
+
+main table tbody tr {
+  border-bottom: 1px solid currentColor;
+}
+
+main table tbody tr td {
+  padding: 1em;
+}
+
+main table tbody tr:last-of-type {
+  border-bottom: none;
+}
+
+main table tbody tr:nth-child(odd) {
+  opacity: 0.8;
+}
+
+main table tbody tr:hover {
+  opacity: 0.8;
+}
+
+main table tfoot tr th {
+  padding: 1em;
+  border-top: 1px solid currentColor;
+  font-size: 80%;
+  font-weight: bold;
+  text-align: left;
+}
+
+main table thead tr th {
+  padding: 1em;
+  border-bottom: 1px solid currentColor;
+  font-size: 80%;
+  font-weight: bold;
+  text-align: left;
+}
+
+main ul {
+  margin-bottom: 1em;
+  margin-left: 1em;
+  list-style-position: outside;
+  list-style-type: square;
+}

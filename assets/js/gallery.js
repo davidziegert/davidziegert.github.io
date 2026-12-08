@@ -178,12 +178,12 @@ const images = [
 
 /* GALLERY */
 
-const gallery = document.querySelector(".gallery");
+const gallery = document.querySelector(".box-gallery");
 
 images.forEach((item) => {
   const tag1 = document.createElement("div");
-  tag1.classList.add("item");
-  tag1.innerHTML = `<img src="${item.img}" alt="no_alternative">`;
+  tag1.classList.add("gallery-item");
+  tag1.innerHTML = `<img src="${item.img}">`;
 
   gallery.appendChild(tag1);
 });

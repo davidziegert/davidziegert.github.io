@@ -1,119 +1,233 @@
-/***
-    The new CSS reset - version 1.11.3 (last updated 25.08.2024)
-    GitHub page: https://github.com/elad2412/the-new-css-reset
-***/
+/* ==========================================================================
+   Modern CSS Reset
+   Kompatibel mit allen aktuellen Browsern (Chrome, Firefox, Safari, Edge)
+   Stand: 2026 – nutzt aktuelle CSS-Standards, wo sinnvoll
+   ========================================================================== */
 
-/*
-    Remove all the styles of the "User-Agent-Stylesheet", except for the 'display' property
-    - The "symbol *" part is to solve Firefox SVG sprite bug
-    - The "html" element is excluded, otherwise a bug in Chrome breaks the CSS hyphens property (https://github.com/elad2412/the-new-css-reset/issues/36)
- */
-*:where(:not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)) {
-  all: unset;
-  display: revert;
-}
-
-/* Preferred box-sizing value */
+/* --------------------------------------------------------------------------
+   1. Box-Sizing – verpflichtend für alle Elemente
+   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Fix mobile Safari increase font-size on landscape mode */
+/* --------------------------------------------------------------------------
+   2. Margin & Padding global zurücksetzen
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Basis-Dokument
+   -------------------------------------------------------------------------- */
 html {
-  -moz-text-size-adjust: none;
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Ubuntu",
+    "Cantarell",
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  color-scheme: light dark; /* respektiert System-Darkmode automatisch */
 }
 
-/* Reapply the pointer cursor for anchor tags */
-a,
-button {
-  cursor: revert;
+body {
+  min-height: 100dvh; /* dynamische Viewport-Einheit statt starrem vh */
+  line-height: 1.5;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Remove list styles (bullets/numbers) */
+/* --------------------------------------------------------------------------
+   4. Medien-Elemente – responsive, ohne Inline-Whitespace-Bug
+   -------------------------------------------------------------------------- */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  border-style: none; /* falls img noch in <a> verlinkt wird */
+}
+
+svg:not([fill]) {
+  fill: currentcolor;
+}
+
+/* --------------------------------------------------------------------------
+   5. Formularelemente
+   -------------------------------------------------------------------------- */
+input,
+button,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  cursor: pointer;
+  -webkit-appearance: button;
+}
+
+button:disabled,
+[type="button"]:disabled,
+[type="reset"]:disabled,
+[type="submit"]:disabled {
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  border: none;
+}
+
+legend {
+  display: table;
+  max-width: 100%;
+  padding: 0;
+  white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+   6. Typografie
+   -------------------------------------------------------------------------- */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance; /* moderner Standard, in allen aktuellen Evergreen-Browsern unterstützt */
+}
+
+p {
+  text-wrap: pretty; /* progressive enhancement, ignoriert falls nicht unterstützt */
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, "Consolas", "Liberation Mono", Menlo, monospace;
+  font-size: 1em;
+}
+
+small {
+  font-size: 80%;
+}
+
+sub,
+sup {
+  position: relative;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* --------------------------------------------------------------------------
+   7. Listen & Links
+   -------------------------------------------------------------------------- */
 ol,
-ul,
-menu,
-summary {
+ul {
   list-style: none;
 }
 
-/* Firefox: solve issue where nested ordered lists continue numbering from parent (https://bugzilla.mozilla.org/show_bug.cgi?id=1881517) */
-ol {
-  counter-reset: revert;
+a:not([class]) {
+  text-decoration-skip-ink: auto;
 }
 
-/* For images to not be able to exceed their container */
-img {
-  max-inline-size: 100%;
-  max-block-size: 100%;
-}
-
-/* removes spacing between cells in tables */
+/* --------------------------------------------------------------------------
+   8. Tabellen
+   -------------------------------------------------------------------------- */
 table {
+  border-color: currentcolor;
   border-collapse: collapse;
 }
 
-/* Safari - solving issue when using user-select:none on the <body> text input doesn't working */
-input,
-textarea {
-  -webkit-user-select: auto;
+/* --------------------------------------------------------------------------
+   9. Details/Summary, hidden, dialog
+   -------------------------------------------------------------------------- */
+summary {
+  display: list-item;
+  cursor: pointer;
 }
 
-/* revert the 'white-space' property for textarea elements on Safari */
-textarea {
-  white-space: revert;
-}
-
-/* minimum style to allow to style meter element */
-meter {
-  -webkit-appearance: revert;
-  appearance: revert;
-}
-
-/* preformatted text - use only for this feature */
-:where(pre) {
-  all: revert;
-  box-sizing: border-box;
-}
-
-/* reset default text opacity of input placeholder */
-::placeholder {
-  color: unset;
-}
-
-/* fix the feature of 'hidden' attribute.
-   display:revert; revert to element instead of attribute */
-:where([hidden]) {
+[hidden]:not([hidden="until-found"]) {
   display: none;
 }
 
-/* revert for bug in Chromium browsers
-   - fix for the content editable attribute will work properly.
-   - webkit-user-select: auto; added for Safari in case of using user-select:none on wrapper element*/
-:where([contenteditable]:not([contenteditable="false"])) {
-  -moz-user-modify: read-write;
-  -webkit-user-modify: read-write;
-  overflow-wrap: break-word;
-  -webkit-line-break: after-white-space;
-  -webkit-user-select: auto;
+dialog {
+  max-width: 100%;
+  max-height: 100%;
 }
 
-/* apply back the draggable feature - exist only in Chromium and Safari */
-:where([draggable="true"]) {
-  -webkit-user-drag: element;
+/* --------------------------------------------------------------------------
+   10. Stacking-Context für App-Root (SPA-Frameworks wie React/Vue)
+   -------------------------------------------------------------------------- */
+#root,
+#__next {
+  isolation: isolate;
 }
 
-/* Revert Modal native behavior */
-:where(dialog:modal) {
-  all: revert;
-  box-sizing: border-box;
-}
-
-/* Remove details summary webkit styles */
-::-webkit-details-marker {
-  display: none;
+/* --------------------------------------------------------------------------
+   11. Barrierefreiheit – Bewegungsreduktion respektieren
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

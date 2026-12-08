@@ -11,44 +11,49 @@
     <title>davidziegert.github.io</title>
 
     <!-- FavIcons -->
-    <link rel="shortcut icon" type="image/x-icon" href="./assets/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="./assets/images/favicon.svg" />
+    <link id="favicon" rel="shortcut icon" type="image/x-icon" href="./assets/images/light.svg" />
+    <link id="favicon" rel="apple-touch-icon" href="./assets/images/light.svg" />
+
+    <!-- Scripts -->
+    <script src="./assets/js/fav.js"></script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="./assets/css/print.css" media="print" />
+    <link rel="stylesheet" href="https://unpkg.com/hartija---css-print-framework@1.0.0/print.css" media="print" />
     <link rel="stylesheet" href="./assets/css/reset.css" media="screen" />
-    <link rel="stylesheet" href="./assets/css/skeleton.css" media="screen" />
-    <link rel="stylesheet" href="./assets/css/style.css" media="screen" />
-    <link rel="stylesheet" href="./assets/css/theme.css" media="screen" />
+    <link rel="stylesheet" href="./assets/css/normalize.css" media="screen" />
+    <link rel="stylesheet" href="./assets/css/forms.css" media="screen" />
+    <link rel="stylesheet" href="./assets/css/git.css" media="screen" />
 
-    <!-- GoogleFonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-
-    <!-- BootrapIcons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" media="screen" />
 
     <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-4.0.0.slim.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" crossorigin="anonymous"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="wrapper">
-      <nav id="nav">
+      <nav>
         <div class="row">
           <div class="column">
-            <menu class="main-menu">
-              <li class="menu-item"><a href="./cv/"><h2>CV</h2></a></li>
-              <li class="menu-item"><a href="./graffiti/"><h2>Graffiti</h2></a></li>
-              <li class="menu-item"><a href="./music/"><h2>Music</h2></a></li>
-              <li class="menu-item"><a href="./thailand/"><h2>Thailand</h2></a></li>
-            </menu>
+            <div class="box-menu">
+              <menu class="main-menu">
+                <li class="menu-item"><a class="highlight" href="./cv/" data-content="Your Story. Your Career.">Curriculum Vitae</a></li>
+                <li class="menu-item"><a class="highlight" href="./photo/" data-content="Capture the Moment.">Photography</a></li>
+                <li class="menu-item"><a class="highlight" href="./music/" data-content="Feel the Rhythm.">Music</a></li>
+                <li class="menu-item"><a class="highlight" href="./thailand/" data-content="A Journey to Remember.">Thailand</a></li>
+              </menu>
+            </div>
           </div>
         </div>
       </nav>
     </div>
 
     <!-- Scripts -->
-    <script src="./assets/js/hover.js"></script>
+    <script src="./assets/js/slide.js"></script>
   </body>
 </html>

@@ -11,78 +11,94 @@
     <title>davidziegert.github.io</title>
 
     <!-- FavIcons -->
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="../assets/images/favicon.svg" />
+    <link id="favicon" rel="shortcut icon" type="image/x-icon" href="../assets/images/light.svg" />
+    <link id="favicon" rel="apple-touch-icon" href="../assets/images/light.svg" />
+
+    <!-- Scripts -->
+    <script src="../assets/js/favicon.js"></script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="../assets/css/print.css" media="print" />
+    <link rel="stylesheet" href="https://unpkg.com/hartija---css-print-framework@1.0.0/print.css" media="print" />
     <link rel="stylesheet" href="../assets/css/reset.css" media="screen" />
-    <link rel="stylesheet" href="../assets/css/skeleton.css" media="screen" />
-    <link rel="stylesheet" href="../assets/css/style_music.css" media="screen" />
-    <link rel="stylesheet" href="../assets/css/theme_music.css" media="screen" />
+    <link rel="stylesheet" href="../assets/css/normalize.css" media="screen" />
+    <link rel="stylesheet" href="../assets/css/forms.css" media="screen" />
+    <link rel="stylesheet" href="../assets/css/music.css" media="screen" />
 
-    <!-- GoogleFonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-
-    <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" media="screen" />
 
     <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-4.0.0.slim.min.js"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" crossorigin="anonymous"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="wrapper" id="wrapper">
+    <div class="wrapper">
       <header>
         <div class="row">
           <div class="column">
             <div class="box-hamburger">
-              <button id="hamburger" onclick="openMenu()"><i class="material-icons">menu</i></button>
-              <i class="material-icons">shop</i>
+              <button onclick="openMenu()">
+                <i id="hamburger" class="fa-solid fa-bars"></i>
+              </button>
             </div>
-            <div class="box-options">
-              <i class="material-icons">videocam</i>
-              <i class="material-icons">apps</i>
-              <i class="material-icons">notifications</i>
-              <i class="material-icons display-this">account_circle</i>
+            <div class="box-logo">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke-width="0"></g>
+                <g stroke-linecap="round" stroke-linejoin="round"></g>
+                <g>
+                  <path class="mysvg" d="M14.5406 13.6719C14.1806 13.6719 13.8906 13.9619 13.8906 14.3219C13.8906 14.6819 14.1806 14.9719 14.5406 14.9719C14.9006 14.9719 15.1906 14.6819 15.1906 14.3219C15.1806 13.9619 14.8906 13.6719 14.5406 13.6719Z"></path>
+                  <path class="mysvg" d="M9.06016 14.6602C8.70016 14.6602 8.41016 14.9502 8.41016 15.3102C8.41016 15.6702 8.70016 15.9602 9.06016 15.9602C9.42016 15.9602 9.71016 15.6702 9.71016 15.3102C9.71016 14.9502 9.42016 14.6602 9.06016 14.6602Z"></path>
+                  <path class="mysvg" d="M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM16.88 9.55V14.31C16.88 15.6 15.83 16.65 14.54 16.65C13.25 16.65 12.2 15.6 12.2 14.31C12.2 13.02 13.25 11.97 14.54 11.97C14.77 11.97 14.98 12.01 15.19 12.07V10.65L11.41 11.68V15.3C11.41 15.31 11.4 15.32 11.4 15.33C11.39 16.61 10.34 17.64 9.06 17.64C7.77 17.64 6.72 16.59 6.72 15.3C6.72 14.01 7.77 12.96 9.06 12.96C9.29 12.96 9.5 13 9.71 13.06V11.03V9.29C9.71 8.32 10.31 7.53 11.25 7.28L14.24 6.46C15.2 6.2 15.8 6.45 16.14 6.71C16.47 6.97 16.88 7.48 16.88 8.48V9.55Z"></path>
+                </g>
+              </svg>
+              <span>GitTube</span>
             </div>
           </div>
         </div>
       </header>
-      <nav id="nav">
+
+      <nav id="menu">
         <div class="row">
           <div class="column">
-            <menu class="main-menu">
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">home</i><span>Home</span></a>
-              </li>
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">local_fire_department</i><span>Trending</span></a>
-              </li>
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">subscriptions</i><span>Subscriptions</span></a>
-              </li>
-              <hr />
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">library_add_check</i><span>Library</span></a>
-              </li>
-              <li class="menu-item current-page-item">
-                <a href="#"><i class="material-icons">history</i><span>History</span></a>
-              </li>
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">play_arrow</i><span>Your Videos</span></a>
-              </li>
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">watch_later</i><span>Watch Later</span></a>
-              </li>
-              <li class="menu-item">
-                <a href="#"><i class="material-icons">thumb_up</i><span>Liked Videos</span></a>
-              </li>
-            </menu>
+            <div class="box-menu">
+              <menu class="main-menu" id="music">
+                <li class="menu-item">
+                  <button data-tag="All" class="active"><i class="fa-solid fa-shuffle"></i><span>All</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="50s" class=""><i class="fa-solid fa-radio"></i><span>50s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="60s" class=""><i class="fa-solid fa-record-vinyl"></i><span>60s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="70s" class=""><i class="fa-solid fa-guitar"></i><span>70s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="80s" class=""><i class="fa-solid fa-headphones"></i><span>80s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="90s" class=""><i class="fa-solid fa-compact-disc"></i></i><span>90s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="00s" class=""><i class="fa-brands fa-napster"></i><span>00s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="10s" class=""><i class="fa-brands fa-itunes"></i><span>10s</span></button>
+                </li>
+                <li class="menu-item">
+                  <button data-tag="20s" class=""><i class="fa-brands fa-spotify"></i><span>20s</span></button>
+                </li>
+              </menu>
+            </div>
           </div>
         </div>
       </nav>
+
       <main>
         <div class="row">
           <div class="column">
@@ -93,8 +109,13 @@
       </main>
     </div>
 
+    <!-- Scroller -->
+    <button id="scroller" onclick="goTop()"><i class="fa-solid fa-angles-up"></i></button>
+
     <!-- Scripts -->
-    <script src="../assets/js/hamburger.js"></script>
+    <script src="../assets/js/scroll.js"></script>
     <script src="../assets/js/videos.js"></script>
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/music.js"></script>
   </body>
 </html>
